@@ -49,12 +49,12 @@ export function Lightbox({ items, index, onClose, onNav }: { items: LightboxItem
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="fixed inset-0 z-[80] flex flex-col bg-obsidian/95 backdrop-blur-2xl"
+      className="fixed inset-0 z-[80] flex flex-col bg-obsidian/95 text-white lg:backdrop-blur-2xl"
       onClick={onClose}
     >
       <div className="flex items-center justify-between px-5 py-5 md:px-10" onClick={(e) => e.stopPropagation()}>
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-metal uppercase">{item.category}</p>
+          <p className="text-[10px] tracking-[0.3em] text-white/55 uppercase">{item.category}</p>
           <p className="mt-1 font-display text-sm md:text-base">{item.alt}</p>
         </div>
         <div className="flex items-center gap-4">
@@ -94,10 +94,10 @@ export function Lightbox({ items, index, onClose, onNav }: { items: LightboxItem
           </motion.div>
         </AnimatePresence>
 
-        <button type="button" onClick={() => nav(-1)} aria-label="Previous image" className="glass absolute top-1/2 left-4 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full md:grid">
+        <button type="button" onClick={() => nav(-1)} aria-label="Previous image" className="glass absolute top-1/2 left-4 z-10 text-ink hidden size-12 -translate-y-1/2 place-items-center rounded-full md:grid">
           <ChevronLeft className="size-5" />
         </button>
-        <button type="button" onClick={() => nav(1)} aria-label="Next image" className="glass absolute top-1/2 right-4 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full md:grid">
+        <button type="button" onClick={() => nav(1)} aria-label="Next image" className="glass absolute top-1/2 right-4 z-10 text-ink hidden size-12 -translate-y-1/2 place-items-center rounded-full md:grid">
           <ChevronRight className="size-5" />
         </button>
       </div>
@@ -127,7 +127,7 @@ export function Gallery() {
   const nav = useCallback((d: 1 | -1) => setOpen((i) => (i === null ? i : (i + d + items.length) % items.length)), [items.length]);
 
   return (
-    <section className="relative bg-obsidian py-24 md:py-40" aria-labelledby="gallery-title">
+    <section className="relative bg-canvas py-24 md:py-40" aria-labelledby="gallery-title">
       <div className="container-luxe">
         <div id="gallery-title">
           <SectionIntro
@@ -151,10 +151,10 @@ export function Gallery() {
                   onClick={() => setFilter(f)}
                   className={cn(
                     "relative rounded-full border px-5 py-2.5 text-[12px] tracking-[0.14em] whitespace-nowrap uppercase transition-colors duration-300",
-                    filter === f ? "border-transparent text-obsidian" : "border-white/12 text-white/60 hover:border-white/30 hover:text-white",
+                    filter === f ? "border-transparent text-white" : "border-ink/12 bg-white/60 text-ink/60 hover:border-ink/30 hover:text-ink",
                   )}
                 >
-                  {filter === f && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                  {filter === f && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                   <span className="relative">{f}</span>
                 </button>
               ))}
@@ -168,8 +168,8 @@ export function Gallery() {
               <motion.li
                 key={item.src}
                 layout
-                initial={{ opacity: 0, scale: 0.94, filter: "blur(8px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className={cn("relative", spans[item.size])}
@@ -177,11 +177,12 @@ export function Gallery() {
                 <motion.button
                   type="button"
                   onClick={() => setOpen(i)}
-                  initial={{ clipPath: "inset(100% 0 0 0)" }}
-                  whileInView={{ clipPath: "inset(0% 0 0 0)" }}
+                  // Opacity/transform only: runs on the GPU, unlike clip-path or blur
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-                  transition={{ duration: 1.2, delay: (i % 4) * 0.08, ease: [0.76, 0, 0.24, 1] }}
-                  className="group absolute inset-0 overflow-hidden rounded-[18px] bg-graphite text-left md:rounded-[22px]"
+                  transition={{ duration: 1, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="group absolute inset-0 overflow-hidden rounded-[18px] bg-graphite text-left text-white shadow-[0_24px_50px_-30px_rgba(40,30,15,0.5)] md:rounded-[22px]"
                   aria-label={`Open image: ${item.alt}`}
                 >
                   <Image

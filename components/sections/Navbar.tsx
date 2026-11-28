@@ -72,17 +72,17 @@ export function Navbar() {
           className={cn(
             "mx-auto flex max-w-[1440px] items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-700 ease-luxe sm:px-6",
             scrolled
-              ? "border-white/[0.08] bg-obsidian/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+              ? "border-ink/[0.07] bg-canvas/95 shadow-[0_18px_50px_-28px_rgba(40,30,15,0.45)] lg:bg-canvas/75 lg:backdrop-blur-xl"
               : "border-transparent bg-transparent",
           )}
         >
           <a href="#home" onClick={(e) => go(e, "#home")} className="group flex items-center gap-3" aria-label={`${site.name} — home`}>
-            <span className="metal-border grid size-10 place-items-center rounded-xl bg-gradient-to-br from-white/15 to-white/[0.02] font-display text-sm font-bold tracking-tight">
+            <span className="metal-border grid size-10 place-items-center rounded-xl bg-gradient-to-br from-ink to-[#2c2c2c] text-white font-display text-sm font-bold tracking-tight">
               {site.logo}
             </span>
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-display text-[13px] font-semibold tracking-wide">HB Complete</span>
-              <span className="mt-1 text-[10px] tracking-[0.28em] text-metal uppercase">Premium Car Care</span>
+              <span className="mt-1 text-[10px] tracking-[0.28em] text-muted uppercase">Premium Car Care</span>
             </span>
           </a>
 
@@ -94,13 +94,13 @@ export function Navbar() {
                   onClick={(e) => go(e, item.href)}
                   className={cn(
                     "relative rounded-full px-4 py-2 text-[13px] tracking-wide whitespace-nowrap transition-colors duration-300",
-                    active === item.href ? "text-white" : "text-white/55 hover:text-white",
+                    active === item.href ? "text-ink" : "text-ink/55 hover:text-ink",
                   )}
                 >
                   {active === item.href && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-white/[0.07]"
+                      className="absolute inset-0 rounded-full bg-ink/[0.07]"
                       transition={{ type: "spring", stiffness: 380, damping: 34 }}
                     />
                   )}
@@ -122,17 +122,17 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative grid size-11 place-items-center rounded-full border border-white/15 xl:hidden"
+              className="relative grid size-11 place-items-center rounded-full border border-ink/15 xl:hidden"
             >
               <span className="sr-only">Menu</span>
               <span className="relative block h-3 w-5">
                 <motion.span
-                  className="absolute left-0 top-0 h-px w-5 bg-white"
+                  className="absolute left-0 top-0 h-px w-5 bg-ink"
                   animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 />
                 <motion.span
-                  className="absolute bottom-0 left-0 h-px w-5 bg-white"
+                  className="absolute bottom-0 left-0 h-px w-5 bg-ink"
                   animate={open ? { y: -5, rotate: -45, width: 20 } : { y: 0, rotate: 0, width: 14 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 />
@@ -153,9 +153,9 @@ export function Navbar() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col bg-carbon/95 px-6 pt-28 pb-10 backdrop-blur-2xl xl:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-surface px-6 pt-28 pb-10 xl:hidden"
           >
-            <div aria-hidden className="pointer-events-none absolute -top-40 right-[-30%] size-[520px] rounded-full bg-white/[0.04] blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -top-40 right-[-30%] hidden size-[520px] rounded-full bg-ink/[0.04] blur-3xl lg:block" />
             <motion.ul
               className="flex flex-col"
               initial="hidden"
@@ -166,7 +166,7 @@ export function Navbar() {
               {navItems.map((item, i) => (
                 <motion.li
                   key={item.href}
-                  className="overflow-hidden border-b border-white/[0.06]"
+                  className="overflow-hidden border-b border-ink/[0.06]"
                   variants={{
                     hidden: { opacity: 0, y: 30 },
                     show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
@@ -177,10 +177,10 @@ export function Navbar() {
                     onClick={(e) => go(e, item.href)}
                     className="flex items-baseline justify-between py-4"
                   >
-                    <span className={cn("display text-[2.4rem]", active === item.href ? "text-white" : "text-white/70")}>
+                    <span className={cn("display text-[2.4rem]", active === item.href ? "text-ink" : "text-ink/70")}>
                       {item.label}
                     </span>
-                    <span className="font-mono text-xs text-metal">0{i + 1}</span>
+                    <span className="font-mono text-xs text-muted">0{i + 1}</span>
                   </a>
                 </motion.li>
               ))}

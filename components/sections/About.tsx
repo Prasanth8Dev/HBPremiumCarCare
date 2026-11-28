@@ -18,7 +18,9 @@ export function About() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Scroll-scrubbed effects are desktop-only: clip-path and per-word opacity
+      // updates on every scroll frame are too heavy for phones.
+      mm.add("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         // Image unveils with a clip-path wipe, then drifts slowly
         gsap.fromTo(
           "[data-about-frame]",
@@ -57,14 +59,14 @@ export function About() {
   );
 
   return (
-    <section id="about" ref={root} className="relative overflow-hidden bg-obsidian py-24 md:py-40">
+    <section id="about" ref={root} className="relative overflow-hidden bg-canvas py-24 md:py-40">
       {/* Service marquee */}
-      <div aria-hidden className="mb-20 overflow-hidden border-y border-white/[0.06] py-5 md:mb-32">
+      <div aria-hidden className="mb-20 overflow-hidden border-y border-ink/[0.06] py-5 md:mb-32">
         <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
           {[...services, ...services, ...services, ...services].map((s, i) => (
-            <span key={i} className="flex items-center gap-12 font-display text-2xl font-medium tracking-tight text-white/25 md:text-4xl">
+            <span key={i} className="flex items-center gap-12 font-display text-2xl font-medium tracking-tight text-ink/15 md:text-4xl">
               {s.title}
-              <span className="size-1.5 rounded-full bg-white/30" />
+              <span className="size-1.5 rounded-full bg-accent/60" />
             </span>
           ))}
         </div>
@@ -82,14 +84,14 @@ export function About() {
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-          <div className="glass absolute right-5 bottom-5 left-5 flex items-center justify-between rounded-2xl px-5 py-4">
+          <div className="glass absolute right-5 bottom-5 left-5 text-ink flex items-center justify-between rounded-2xl px-5 py-4">
             <div>
-              <p className="text-[10px] tracking-[0.28em] text-metal uppercase">Workshop</p>
+              <p className="text-[10px] tracking-[0.28em] text-muted uppercase">Workshop</p>
               <p className="mt-1 font-display text-sm font-medium">East Coast Road, Akkarai</p>
             </div>
             <div className="text-right">
               <p className="font-display text-2xl font-semibold">{site.rating.value}</p>
-              <p className="text-[10px] tracking-[0.2em] text-metal uppercase">Google rating</p>
+              <p className="text-[10px] tracking-[0.2em] text-muted uppercase">Google rating</p>
             </div>
           </div>
         </div>
@@ -102,7 +104,7 @@ export function About() {
             lines={["More than repairs.", "A commitment", "to your car."]}
             className="mt-6 text-[clamp(2.3rem,5.2vw,4.6rem)] uppercase"
           />
-          <p data-about-copy className="mt-10 max-w-xl text-lg leading-relaxed text-white md:text-xl">
+          <p data-about-copy className="mt-10 max-w-xl text-lg leading-relaxed text-ink md:text-xl">
             {body.split(" ").map((w, i) => (
               <span key={i} data-word className="inline">
                 {w}{" "}

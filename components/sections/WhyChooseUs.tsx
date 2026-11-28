@@ -26,14 +26,14 @@ function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
       whileHover="hover"
-      className="glass metal-border group relative overflow-hidden rounded-[24px] p-7 md:p-10"
+      className="metal-border lift group relative overflow-hidden rounded-[24px] bg-white p-7 md:p-10"
     >
-      <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-white/[0.06] blur-3xl transition-opacity duration-700 group-hover:opacity-100 md:opacity-40" />
+      <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 hidden size-64 rounded-full bg-ink/[0.06] blur-3xl lg:block transition-opacity duration-700 group-hover:opacity-100 md:opacity-40" />
       <div className="flex items-start justify-between">
         <motion.span
           variants={{ hover: { rotate: -8, scale: 1.08 } }}
           transition={{ type: "spring", stiffness: 300, damping: 18 }}
-          className="grid size-14 place-items-center rounded-2xl border border-white/15 bg-gradient-to-br from-white/15 to-white/[0.02]"
+          className="grid size-14 place-items-center rounded-2xl border border-ink/15 bg-gradient-to-br from-ink to-[#2c2c2c] text-white"
         >
           <motion.span
             initial={{ opacity: 0, scale: 0.6 }}
@@ -44,16 +44,16 @@ function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
             <Icon className="size-6" strokeWidth={1.5} />
           </motion.span>
         </motion.span>
-        <span className="font-mono text-xs text-white/40">0{index + 1}</span>
+        <span className="font-mono text-xs text-ink/40">0{index + 1}</span>
       </div>
       <h3 className="mt-14 font-display text-2xl font-semibold tracking-tight uppercase md:text-[1.75rem]">{feature.title}</h3>
-      <p className="mt-3 max-w-sm leading-relaxed text-metal">{feature.description}</p>
+      <p className="mt-3 max-w-sm leading-relaxed text-muted">{feature.description}</p>
       <motion.div
         aria-hidden
         variants={{ hover: { scaleX: 1 } }}
         initial={{ scaleX: 0.15 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-8 h-px origin-left bg-gradient-to-r from-white to-white/0"
+        className="mt-8 h-px origin-left bg-gradient-to-r from-accent to-accent/0"
       />
     </motion.article>
   );
@@ -65,7 +65,7 @@ export function WhyChooseUs() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           "[data-why-bg]",
           { yPercent: -10 },
@@ -78,12 +78,12 @@ export function WhyChooseUs() {
   );
 
   return (
-    <section ref={root} className="relative isolate overflow-hidden bg-carbon py-24 md:py-40" aria-labelledby="why-title">
-      <div data-why-bg className="absolute -inset-y-[12%] inset-x-0 -z-10 opacity-25">
+    <section ref={root} className="relative isolate overflow-hidden bg-surface py-24 md:py-40" aria-labelledby="why-title">
+      <div data-why-bg className="absolute -inset-y-[12%] inset-x-0 -z-10 opacity-[0.08] grayscale">
         <Image src={images.why.src} alt="" fill sizes="100vw" className="object-cover" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-carbon via-carbon/85 to-carbon" />
-      <div aria-hidden className="absolute top-0 left-[-10%] -z-10 h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.08),transparent_60%)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-surface via-surface/85 to-surface" />
+      <div aria-hidden className="absolute top-0 left-[-10%] -z-10 h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(circle,rgba(217,195,154,0.35),transparent_60%)]" />
 
       <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:gap-20">
         {/* Sticky storytelling column */}
@@ -99,7 +99,7 @@ export function WhyChooseUs() {
               />
             </div>
             <Reveal delay={0.2}>
-              <p className="mt-8 max-w-md text-lg leading-relaxed text-metal">
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
                 Good bodywork is invisible. It shows up as clean panel gaps, consistent colour and a finish you stop noticing — because it simply looks right.
               </p>
               <Button href="#booking" variant="ghost" className="mt-10">

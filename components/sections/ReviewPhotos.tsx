@@ -47,14 +47,14 @@ export function ReviewPhotos() {
         <div>
           <span className="eyebrow">From our Google profile</span>
           <h3 className="display mt-4 text-3xl uppercase md:text-5xl">
-            Real cars. <span className="text-chrome">Real work.</span>
+            Real cars. <span className="text-gilded">Real work.</span>
           </h3>
         </div>
         <a
           href={links.googleReviews}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-white/70 uppercase transition-colors hover:text-white"
+          className="group inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-ink/70 uppercase transition-colors hover:text-accent"
         >
           See all photos on Google
           <ArrowUpRight className="size-4 transition-transform duration-500 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -84,7 +84,7 @@ export function ReviewPhotos() {
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`Open photo: ${photo.alt}`}
-              className="metal-border group absolute inset-0 overflow-hidden rounded-[20px] bg-graphite text-left"
+              className="metal-border group absolute inset-0 overflow-hidden rounded-[20px] bg-graphite text-left text-white shadow-[0_24px_50px_-30px_rgba(40,30,15,0.5)]"
             >
               <Image
                 src={photo.src}

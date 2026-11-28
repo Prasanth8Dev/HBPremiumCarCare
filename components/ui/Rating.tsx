@@ -9,9 +9,9 @@ export function Stars({ value, className }: { value: number; className?: string 
         const fill = Math.max(0, Math.min(1, value - i));
         return (
           <span key={i} className="relative inline-block size-3.5">
-            <Star className="absolute inset-0 size-3.5 text-white/20" fill="currentColor" strokeWidth={0} />
+            <Star className="absolute inset-0 size-3.5 text-ink/15" fill="currentColor" strokeWidth={0} />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star className="size-3.5 text-[#f5c451]" fill="currentColor" strokeWidth={0} />
+              <Star className="size-3.5 text-[#e9a825]" fill="currentColor" strokeWidth={0} />
             </span>
           </span>
         );
@@ -34,15 +34,15 @@ function GoogleG({ className }: { className?: string }) {
 /** Compact "4.7 ★ Google Reviews" badge. */
 export function RatingBadge({ className }: { className?: string }) {
   return (
-    <div className={cn("glass inline-flex items-center gap-3 rounded-full py-2 pr-5 pl-2", className)}>
-      <span className="grid size-8 place-items-center rounded-full bg-white">
+    <div className={cn("glass inline-flex items-center gap-3 rounded-full py-2 pr-5 pl-2 text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)]", className)}>
+      <span className="grid size-8 place-items-center rounded-full border border-ink/10 bg-white">
         <GoogleG className="size-4.5" />
       </span>
       <span className="flex items-baseline gap-2">
         <span className="font-display text-lg font-semibold">{site.rating.value}</span>
         <Stars value={site.rating.value} />
       </span>
-      <span className="hidden text-[11px] tracking-[0.2em] text-white/60 uppercase sm:inline">Google Reviews</span>
+      <span className="hidden text-[11px] tracking-[0.2em] text-muted uppercase sm:inline">Google Reviews</span>
     </div>
   );
 }

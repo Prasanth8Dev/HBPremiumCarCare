@@ -57,8 +57,8 @@ export function BeforeAfter() {
   };
 
   return (
-    <section id="work" className="relative overflow-hidden bg-obsidian py-24 md:py-40">
-      <div aria-hidden className="pointer-events-none absolute top-1/3 left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-full bg-white/[0.03] blur-[140px]" />
+    <section id="work" className="relative overflow-hidden bg-canvas py-24 md:py-40">
+      <div aria-hidden className="pointer-events-none absolute top-1/3 left-1/2 hidden h-[60vh] w-[80vw] -translate-x-1/2 rounded-full bg-accent-soft/25 blur-[140px] lg:block" />
       <div className="container-luxe">
         <SectionIntro
           eyebrow="Before & After"
@@ -88,7 +88,7 @@ export function BeforeAfter() {
             onPointerUp={onUp}
             onPointerCancel={onUp}
             onKeyDown={onKey}
-            className="metal-border relative aspect-[4/5] cursor-ew-resize touch-pan-y overflow-hidden rounded-[28px] bg-graphite select-none sm:aspect-[16/10] lg:aspect-[16/8]"
+            className="metal-border lift relative aspect-[4/5] cursor-ew-resize text-white touch-pan-y overflow-hidden rounded-[28px] bg-graphite select-none sm:aspect-[16/10] lg:aspect-[16/8]"
           >
             {/* BEFORE (bottom layer) */}
             <Image
@@ -114,10 +114,10 @@ export function BeforeAfter() {
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-obsidian/20" />
 
             {/* Labels */}
-            <motion.span style={{ opacity: afterOpacity }} className="glass pointer-events-none absolute top-5 left-5 rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.3em] uppercase">
+            <motion.span style={{ opacity: afterOpacity }} className="glass pointer-events-none absolute top-5 left-5 rounded-full text-ink px-4 py-2 text-[11px] font-semibold tracking-[0.3em] uppercase">
               After
             </motion.span>
-            <motion.span style={{ opacity: beforeOpacity }} className="glass pointer-events-none absolute top-5 right-5 rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.3em] uppercase">
+            <motion.span style={{ opacity: beforeOpacity }} className="glass pointer-events-none absolute top-5 right-5 rounded-full text-ink px-4 py-2 text-[11px] font-semibold tracking-[0.3em] uppercase">
               Before
             </motion.span>
 

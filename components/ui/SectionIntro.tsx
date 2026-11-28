@@ -29,7 +29,7 @@ export function SectionIntro({ eyebrow, title, subtitle, align = "left", classNa
       </div>
       {(subtitle || aside) && (
         <Reveal delay={0.25} className={cn("max-w-md", align === "center" && "mx-auto")}>
-          {subtitle && <p className="text-base leading-relaxed text-metal md:text-lg">{subtitle}</p>}
+          {subtitle && <p className="text-base leading-relaxed text-muted md:text-lg">{subtitle}</p>}
           {aside}
         </Reveal>
       )}

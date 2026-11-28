@@ -36,9 +36,9 @@ function validate(v: Fields): Errors {
 function Field({ label, error, children, htmlFor, optional }: { label: string; error?: string; children: ReactNode; htmlFor: string; optional?: boolean }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={htmlFor} className="flex items-center justify-between text-[11px] font-medium tracking-[0.2em] text-white/60 uppercase">
+      <label htmlFor={htmlFor} className="flex items-center justify-between text-[11px] font-medium tracking-[0.2em] text-ink/60 uppercase">
         {label}
-        {optional && <span className="tracking-normal normal-case text-white/30">Optional</span>}
+        {optional && <span className="tracking-normal normal-case text-ink/30">Optional</span>}
       </label>
       {children}
       <AnimatePresence initial={false}>
@@ -157,12 +157,12 @@ export function Booking() {
   const err = (k: keyof Fields) => (touched[k] ? errors[k] : undefined);
 
   return (
-    <section id="booking" className="relative isolate overflow-hidden bg-obsidian py-24 md:py-40">
-      <div className="absolute inset-0 -z-10 opacity-30">
+    <section id="booking" className="relative isolate overflow-hidden bg-canvas py-24 md:py-40">
+      <div className="absolute inset-0 -z-10 opacity-[0.07] grayscale">
         <Image src={images.booking.src} alt="" fill sizes="100vw" className="object-cover" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-obsidian via-obsidian/80 to-obsidian" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-obsidian via-obsidian/60 to-obsidian/90" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-surface via-surface/90 to-surface" />
+      <div aria-hidden className="absolute top-0 left-0 -z-10 h-[520px] w-[720px] rounded-full bg-[radial-gradient(closest-side,rgba(217,195,154,0.5),transparent)]" />
 
       <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
@@ -171,7 +171,7 @@ export function Booking() {
           </Reveal>
           <SplitHeading lines={["Your car", "deserves", "the best."]} className="mt-6 text-[clamp(2.6rem,6vw,5.4rem)] uppercase" />
           <Reveal delay={0.2}>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-metal">
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
               Let’s get your vehicle taken care of. Share a few details and we’ll continue the conversation on WhatsApp.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
@@ -186,7 +186,7 @@ export function Booking() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-7">
-          <div className="metal-border glass relative rounded-[28px] p-6 sm:p-8 md:p-10">
+          <div className="metal-border lift relative rounded-[28px] bg-white p-6 sm:p-8 md:p-10">
             <AnimatePresence mode="wait">
               {status === "sent" ? (
                 <motion.div
@@ -198,16 +198,16 @@ export function Booking() {
                   className="flex min-h-[420px] flex-col items-center justify-center text-center"
                 >
                   <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 20 }}>
-                    <CheckCircle2 className="size-16 text-white" strokeWidth={1.2} />
+                    <CheckCircle2 className="size-16 text-ink" strokeWidth={1.2} />
                   </motion.span>
                   <h3 className="display mt-8 text-3xl">WhatsApp is ready.</h3>
-                  <p className="mt-4 max-w-sm text-metal">
+                  <p className="mt-4 max-w-sm text-muted">
                     Your enquiry has been prepared in WhatsApp — just press send.
                     {photos.length > 0 && " Remember to attach your photos in the chat."}
                   </p>
                   <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                     <Button href={lastUrl} icon={<MessageCircle className="size-4" />}>Open WhatsApp again</Button>
-                    <button type="button" onClick={reset} className="min-h-12 rounded-full px-6 text-[12px] font-semibold tracking-[0.18em] text-white/70 uppercase hover:text-white">
+                    <button type="button" onClick={reset} className="min-h-12 rounded-full px-6 text-[12px] font-semibold tracking-[0.18em] text-ink/70 uppercase hover:text-ink">
                       New enquiry
                     </button>
                   </div>
@@ -229,13 +229,13 @@ export function Booking() {
                   <div className="sm:col-span-2">
                     <Field label="Service required" htmlFor={id("service")} error={err("service")}>
                       <div className="relative">
-                        <select {...fieldProps("service")} required className={cn(fieldProps("service").className, "appearance-none pr-10", !values.service && "text-white/30")}>
+                        <select {...fieldProps("service")} required className={cn(fieldProps("service").className, "appearance-none pr-10", !values.service && "text-ink/30")}>
                           <option value="" disabled>Select a service</option>
                           {serviceOptions.map((s) => (
-                            <option key={s} value={s} className="bg-carbon text-white">{s}</option>
+                            <option key={s} value={s} className="bg-surface text-ink">{s}</option>
                           ))}
                         </select>
-                        <span aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-white/50">▾</span>
+                        <span aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink/50">▾</span>
                       </div>
                     </Field>
                   </div>
@@ -246,41 +246,41 @@ export function Booking() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <span className="flex items-center justify-between text-[11px] font-medium tracking-[0.2em] text-white/60 uppercase">
-                      Photos of your car <span className="tracking-normal normal-case text-white/30">Optional</span>
+                    <span className="flex items-center justify-between text-[11px] font-medium tracking-[0.2em] text-ink/60 uppercase">
+                      Photos of your car <span className="tracking-normal normal-case text-ink/30">Optional</span>
                     </span>
                     <div className="mt-2 flex flex-wrap gap-3">
                       {photos.map((p, i) => (
-                        <div key={p.url} className="relative size-20 overflow-hidden rounded-xl border border-white/10">
+                        <div key={p.url} className="relative size-20 overflow-hidden rounded-xl border border-ink/10">
                           {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
                           <img src={p.url} alt={`Selected photo ${i + 1}`} className="size-full object-cover" />
-                          <button type="button" onClick={() => removePhoto(i)} aria-label={`Remove photo ${i + 1}`} className="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-obsidian/80">
+                          <button type="button" onClick={() => removePhoto(i)} aria-label={`Remove photo ${i + 1}`} className="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-obsidian/80 text-white">
                             <X className="size-3.5" />
                           </button>
                         </div>
                       ))}
                       {photos.length < MAX_PHOTOS && (
-                        <label className="flex h-20 min-w-20 flex-1 cursor-pointer items-center justify-center gap-3 rounded-xl border border-dashed border-white/15 px-4 text-sm text-white/50 transition-colors hover:border-white/40 hover:text-white focus-within:border-white/60">
+                        <label className="flex h-20 min-w-20 flex-1 cursor-pointer items-center justify-center gap-3 rounded-xl border border-dashed border-ink/15 px-4 text-sm text-ink/50 transition-colors hover:border-ink/40 hover:text-ink focus-within:border-ink/60">
                           <ImagePlus className="size-5" />
                           <span>Add photos</span>
                           <input type="file" accept="image/*" multiple onChange={addPhotos} className="sr-only" />
                         </label>
                       )}
                     </div>
-                    <p className="mt-2 text-[12px] text-white/35">
+                    <p className="mt-2 text-[12px] text-ink/35">
                       WhatsApp links can’t carry attachments, so you’ll be reminded to attach these in the chat.
                     </p>
                     {photoError && <p role="alert" className="mt-1 text-[13px] text-red-300">{photoError}</p>}
                   </div>
 
                   <div className="flex flex-col gap-4 pt-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[12px] text-white/35">Opens WhatsApp with your details pre-filled.</p>
+                    <p className="text-[12px] text-ink/35">Opens WhatsApp with your details pre-filled.</p>
                     <motion.button
                       type="submit"
                       disabled={status === "sending"}
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.97 }}
-                      className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-white px-8 text-[12px] font-semibold tracking-[0.18em] text-obsidian uppercase shadow-[0_10px_40px_-10px_rgba(255,255,255,0.4)] transition-colors hover:bg-silver disabled:opacity-70"
+                      className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-ink px-8 text-[12px] font-semibold tracking-[0.18em] text-white uppercase shadow-[0_14px_34px_-14px_rgba(20,20,20,0.55)] transition-colors hover:bg-[#2a2a2a] disabled:opacity-70"
                     >
                       {status === "sending" ? <Loader2 className="size-4 animate-spin" /> : <MessageCircle className="size-4" />}
                       Send service enquiry

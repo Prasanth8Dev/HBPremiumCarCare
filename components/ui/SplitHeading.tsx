@@ -38,7 +38,7 @@ export function SplitHeading({
         {lines.map((line, i) => (
           <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
             <motion.span
-              className={cn("block", chromeLast && i === lines.length - 1 && "text-chrome", lineClassName)}
+              className={cn("block", chromeLast && i === lines.length - 1 && "text-gilded", lineClassName)}
               variants={{
                 hidden: { y: "110%", rotate: 2 },
                 show: {

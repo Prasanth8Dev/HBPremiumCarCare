@@ -45,8 +45,8 @@ function ServiceCard({ service, index, className }: { service: Service; index: n
       whileHover={{ y: -6 }}
       onPointerMove={onMove}
       className={cn(
-        "metal-border group relative isolate aspect-[4/5] min-h-[420px] overflow-hidden rounded-[26px] bg-graphite sm:aspect-[16/12] lg:min-h-0",
-        "shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]",
+        "metal-border group relative isolate text-white aspect-[4/5] min-h-[420px] overflow-hidden rounded-[26px] bg-graphite sm:aspect-[16/12] lg:min-h-0",
+        "shadow-[0_34px_70px_-34px_rgba(40,30,15,0.55)]",
         className,
       )}
     >
@@ -105,8 +105,8 @@ function ServiceCard({ service, index, className }: { service: Service; index: n
 export function Services() {
   const hasPlaceholder = services.some((s) => s.placeholder);
   return (
-    <section id="services" className="relative bg-carbon py-24 md:py-40">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+    <section id="services" className="relative bg-surface py-24 md:py-40">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
       <div className="container-luxe">
         <SectionIntro
           eyebrow="Our Services"

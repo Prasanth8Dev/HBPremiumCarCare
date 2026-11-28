@@ -10,9 +10,9 @@ type Variant = "primary" | "ghost" | "glass";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-white text-obsidian hover:bg-silver shadow-[0_10px_40px_-10px_rgba(255,255,255,0.35)]",
-  ghost: "text-white border border-white/20 hover:border-white/60 hover:bg-white/[0.04]",
-  glass: "glass text-white hover:bg-white/10",
+    "bg-ink text-white hover:bg-[#2a2a2a] shadow-[0_14px_34px_-14px_rgba(20,20,20,0.55)]",
+  ghost: "text-ink border border-ink/20 bg-white/40 hover:border-ink/60 hover:bg-white",
+  glass: "glass text-ink hover:bg-white",
 };
 
 type Props = {
@@ -50,7 +50,7 @@ export function Button({ href, children, variant = "primary", icon, className, e
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
       className={cn(
-        "group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full px-7 text-[12px] font-semibold tracking-[0.18em] uppercase transition-colors duration-300",
+        "group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full px-7 whitespace-nowrap text-[12px] font-semibold tracking-[0.18em] uppercase transition-colors duration-300",
         styles[variant],
         className,
       )}

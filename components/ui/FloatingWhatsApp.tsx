@@ -5,20 +5,31 @@ import { MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { links, site } from "@/lib/site";
 
-/** Floating WhatsApp shortcut that appears after the hero. */
+/** Floating WhatsApp shortcut: shown after the hero, hidden while the booking form is on screen. */
 export function FloatingWhatsApp() {
-  const [show, setShow] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [atBooking, setAtBooking] = useState(false);
 
+  // IntersectionObserver instead of a scroll listener: no layout reads on every scroll frame.
   useEffect(() => {
-    const onScroll = () => {
-      const booking = document.getElementById("booking");
-      const nearBooking = booking ? booking.getBoundingClientRect().top < window.innerHeight * 0.6 && booking.getBoundingClientRect().bottom > 0 : false;
-      setShow(window.scrollY > window.innerHeight * 0.8 && !nearBooking);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const hero = document.getElementById("home");
+    const booking = document.getElementById("booking");
+    const observers: IntersectionObserver[] = [];
+
+    if (hero) {
+      const io = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting), { rootMargin: "0px 0px -20% 0px" });
+      io.observe(hero);
+      observers.push(io);
+    }
+    if (booking) {
+      const io = new IntersectionObserver(([e]) => setAtBooking(e.isIntersecting), { rootMargin: "0px 0px -40% 0px" });
+      io.observe(booking);
+      observers.push(io);
+    }
+    return () => observers.forEach((o) => o.disconnect());
   }, []);
+
+  const show = pastHero && !atBooking;
 
   return (
     <AnimatePresence>
@@ -34,7 +45,7 @@ export function FloatingWhatsApp() {
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
           transition={{ type: "spring", stiffness: 300, damping: 24 }}
-          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full border border-white/15 bg-obsidian/80 py-2 pr-2 pl-5 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:right-6 sm:bottom-6"
+          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full border border-ink/10 bg-white py-2 pr-2 pl-5 text-ink shadow-[0_20px_50px_-16px_rgba(40,30,15,0.45)] sm:right-6 sm:bottom-6"
         >
           <span className="hidden text-[11px] font-semibold tracking-[0.2em] uppercase sm:inline">WhatsApp</span>
           <span className="grid size-11 place-items-center rounded-full bg-[#25D366] text-white">
