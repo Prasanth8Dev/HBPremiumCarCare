@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HB Complete Premium Car Care & Repairs — Website
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion · GSAP + ScrollTrigger · Lenis · Lucide
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) before deploying. It drives canonical URLs, the sitemap, Open Graph and structured data.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to edit things
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Phone, WhatsApp, address, Instagram, opening hours, Google rating | `lib/site.ts` |
+| Services, “Why choose us” statements, gallery, reviews, review-section photos, before/after | `lib/content.ts` |
+| WhatsApp enquiry message template | `lib/whatsapp.ts` |
+| Structured data (schema.org AutoBodyShop) | `lib/seo.ts` |
+| Page title / description / Open Graph | `app/layout.tsx` |
 
-## Learn More
+### Replacing images
+All photos live in `public/images/…`. Drop a real photo in **with the same filename** (or update the path in `lib/content.ts`). Recommended: landscape JPG, at least 1600 px wide (2400 px for the hero).
 
-To learn more about Next.js, take a look at the following resources:
+- `hero/hero-car.jpg`: hero background
+- `about/workshop.jpg`: introduction section
+- `services/*.jpg`: one per service card
+- `before-after/before.jpg` + `after.jpg`: same car, same angle
+- `gallery/*.jpg`: gallery (category and layout size are set in `lib/content.ts`)
+- `sections/*.jpg`: subtle section backgrounds
+- `reviews/*.webp`: **real** photos from the HB Google profile, shown under Reviews (list in `reviewPhotos`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⚠️ Before publishing: placeholder content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Everything below is **not confirmed** and is visibly tagged “Placeholder” on the site until changed:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Services list.** Confirm with the owner and set `placeholder: false` in `lib/content.ts`.
+2. **Reviews.** The three cards show Google's review highlights from the HB profile (no names, dates or per-review stars, because Google doesn't show them). Full reviews can be added in `lib/content.ts`.
+3. **Google rating.** Verified on 28 Nov 2026 as 4.7 from 37 Google reviews. Keep it updated in `lib/site.ts`.
+4. **Imagery.** Apart from the Reviews photos, every image is Unsplash stock. The “before” image is a digitally aged copy of the “after” image.
+5. **Opening hours** come from the Google profile (28 Nov 2026) and live in `lib/site.ts`. Map coordinates aren't included.
